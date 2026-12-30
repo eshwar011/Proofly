@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+
+# Environment & Secrets
+.env
+backend/.env
+frontend/.env
+*.local
+
+# Database & Runtime Uploads
+backend/proofly.db
+backend/proofly.db-*
+backend/storage/uploads/*
+backend/storage/artifacts/*
+backend/storage/reports/*
+!backend/storage/uploads/.gitkeep
+!backend/storage/artifacts/.gitkeep
+!backend/storage/reports/.gitkeep
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+npm-debug.log*
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+*.swp

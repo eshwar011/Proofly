@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #f4f5f9;
+  --bg-elevated: rgba(255, 255, 255, 0.78);
+  --bg-subtle: rgba(240, 242, 247, 0.75);
+  --border-chrome: rgba(145, 152, 173, 0.28);
+  --border-highlight: rgba(255, 255, 255, 0.92);
+  --text-primary: #14161e;
+  --text-secondary: #565d70;
+  --accent-lavender: #6d55b8;
+  --accent-silver-grad: linear-gradient(135deg, #272b38 0%, #161820 55%, #3a3f50 100%);
+}
+
+.dark {
+  --bg-base: #0d0f15;
+  --bg-elevated: rgba(22, 25, 34, 0.78);
+  --bg-subtle: rgba(30, 34, 46, 0.72);
+  --border-chrome: rgba(210, 218, 238, 0.12);
+  --border-highlight: rgba(255, 255, 255, 0.08);
+  --text-primary: #f1f3f8;
+  --text-secondary: #98a0b4;
+  --accent-lavender: #c2c8d8;
+  --accent-silver-grad: linear-gradient(135deg, #f3f5f9 0%, #cfd5e3 55%, #e6eaf2 100%);
+}
+
+html,
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Floating pearlescent silver + whisper lavender ambient canvas */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(88px);
+  opacity: 0.65;
+  animation: floatSlow 22s ease-in-out infinite alternate;
+}
+
+.light-orb-1 {
+  width: 560px;
+  height: 560px;
+  top: -160px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(186, 173, 232, 0.42) 0%, rgba(226, 230, 240, 0.15) 68%, transparent 100%);
+}
+
+.light-orb-2 {
+  width: 620px;
+  height: 620px;
+  bottom: -220px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(206, 212, 228, 0.55) 0%, rgba(234, 230, 247, 0.25) 65%, transparent 100%);
+  animation-delay: -9s;
+}
+
+.dark .light-orb-1 {
+  background: radial-gradient(circle, rgba(145, 155, 180, 0.16) 0%, rgba(30, 35, 48, 0.06) 70%, transparent 100%);
+}
+
+.dark .light-orb-2 {
+  background: radial-gradient(circle, rgba(105, 114, 138, 0.14) 0%, transparent 72%);
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-32px, 28px, 0) scale(1.06);
+  }
+}
+
+/* Luxury Silver Glassmorphism Card */
+.glass-panel {
+  background: var(--bg-elevated);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-chrome);
+  box-shadow: 0 10px 34px rgba(18, 22, 34, 0.05), inset 0 1px 0 var(--border-highlight);
+}
+
+.dark .glass-panel {
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.34), inset 0 1px 0 var(--border-highlight);
+}
+
+.glass-panel-hover {
+  transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(74, 54, 132, 0.09), inset 0 1px 0 var(--border-highlight);
+}
+
+.dark .glass-panel-hover:hover {
+  border-color: rgba(220, 226, 242, 0.24);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Primary Luxury Platinum / Obsidian Button with sheen sweep */
+.btn-platinum {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #222634 0%, #14161e 60%, #313647 100%);
+  color: #f8f9fc;
+  box-shadow: 0 8px 22px -6px rgba(20, 22, 30, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.2s ease;
+}
+
+.dark .btn-platinum {
+  background: linear-gradient(135deg, #f5f7fb 0%, #d3d9e6 55%, #edf0f7 100%);
+  color: #11131a;
+  box-shadow: 0 8px 24px -6px rgba(205, 212, 229, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.btn-platinum::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+  transition: left 0.55s ease;
+}
+
+.btn-platinum:hover::after {
+  left: 140%;
+}
+
+.btn-platinum:hover {
+  transform: translateY(-1px);
+}
+
+.btn-platinum:active {
+  transform: translateY(0px);
+}
+
+/* Soft Lavender-Silver Secondary Accent Button */
+.btn-silver {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(140, 148, 170, 0.34);
+  color: #1f2330;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: background-color 0.2s ease, transform 0.18s ease, border-color 0.2s ease;
+}
+
+.btn-silver:hover {
+  background: rgba(234, 230, 247, 0.65);
+  border-color: rgba(116, 93, 187, 0.36);
+}
+
+.dark .btn-silver {
+  background: rgba(34, 38, 50, 0.8);
+  border-color: rgba(210, 218, 238, 0.16);
+  color: #eceff5;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.dark .btn-silver:hover {
+  background: rgba(46, 52, 68, 0.9);
+  border-color: rgba(210, 218, 238, 0.3);
+}
+
+/* Forensic scan beam animation */
+@keyframes scanBeam {
+  0% {
+    top: -12%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 108%;
+    opacity: 0;
+  }
+}
+
+.scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #8e7ad1 25%, #e5e8f2 50%, #8e7ad1 75%, transparent 100%);
+  box-shadow: 0 0 22px 6px rgba(142, 122, 209, 0.38);
+  animation: scanBeam 2.1s ease-in-out infinite;
+}
+
+.dark .scan-beam {
+  background: linear-gradient(90deg, transparent 0%, #b5bed4 25%, #ffffff 50%, #b5bed4 75%, transparent 100%);
+  box-shadow: 0 0 22px 6px rgba(210, 218, 238, 0.35);
+}
+
+/* Polished scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 148, 170, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(116, 93, 187, 0.45);
+}
